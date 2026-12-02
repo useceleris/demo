@@ -14,6 +14,7 @@ const list = ref<HTMLElement>();
 
 // The browser asks your backend for credentials. It never sees the secret.
 const client = createClient({
+  appId: import.meta.env.VITE_CELERIS_APP_ID,
   credentialProvider: async (request) => {
     const response = await fetch("/api/realtime-credentials", {
       method: "POST",
