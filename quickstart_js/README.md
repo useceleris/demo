@@ -2,7 +2,7 @@
 
 A small chat room in two browser tabs. The backend signs access. The browser connects to Celeris with the signed credentials and sends and receives messages.
 
-The [Quickstart](https://useceleris.com/docs/getting-started/quickstart) explains each step.
+The [Quickstart](https://useceleris.com/docs/start/quickstart) explains each step.
 
 ```
 quickstart_js/
@@ -14,21 +14,11 @@ quickstart_js/
 
 You need Node.js 24.15 or newer in the 24.x line, and a Celeris app with API keys. The dashboard shows the app ID (`app_` and 32 hex characters) next to the API keys.
 
-Until the next SDK release, the demo needs the local SDK checkouts: the released client does not send the app ID. Build and link them once, from the folder that holds `demo` and `sdk-js`:
-
-```bash
-(cd sdk-js/sdk-js-client && npm install && npm run build && npm link)
-(cd sdk-js/sdk-js-server && npm install && npm run build && npm link)
-```
-
-Steps 1 and 2 link the two folders to these checkouts. A later `npm install` removes the link; link again after it.
-
 1. Start the backend:
 
    ```bash
    cd backend
    npm install
-   npm link @useceleris/server
    cp .env.example .env
    ```
 
@@ -39,7 +29,6 @@ Steps 1 and 2 link the two folders to these checkouts. A later `npm install` rem
    ```bash
    cd frontend
    npm install
-   npm link @useceleris/client
    cp .env.example .env
    ```
 
